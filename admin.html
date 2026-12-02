@@ -77,6 +77,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .badge-live {
@@ -88,7 +90,11 @@
             font-weight: 800;
         }
 
-        /* 雙獎品卡片並排 */
+        .badge-live.syncing {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
         .prize-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -193,7 +199,6 @@
             color: #5E43D8;
         }
 
-        /* 編輯表單區 */
         .edit-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -247,7 +252,12 @@
             font-size: 0.92rem;
             font-weight: 900;
             cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .btn:active {
@@ -308,81 +318,77 @@
 
     <header>
         <h1>🛸 HESSverse 探索好禮後台</h1>
-        <p>即時庫存監控 • 動態機率平衡設定</p>
+        <p>Google 試算表雲端即時同步 • 動態機率平衡設定</p>
     </header>
 
     <div class="container">
-        <!-- 即時兌換與機率狀態 -->
         <div class="panel">
             <div class="panel-title">
-                <span>📊 當前兌換情況與動態抽獎機率</span>
-                <span class="badge-live">● 即時同步中</span>
+                <span>📊 當前全場兌換情況與動態機率</span>
+                <span class="badge-live" id="sync-badge">● 雲端連線中...</span>
             </div>
 
             <div class="prize-grid">
-                <!-- 星際晶核 -->
                 <div class="prize-box crystal">
                     <div class="prize-header">
                         <span class="prize-name">💎 星際晶核</span>
-                        <span class="status-pill status-active" id="status-crystal">可抽取</span>
+                        <span class="status-pill status-active" id="status-crystal">讀取中</span>
                     </div>
                     <div class="stat-row">
                         <span>目前剩餘數量</span>
-                        <strong id="rem-crystal">100 份</strong>
+                        <strong id="rem-crystal">-- 份</strong>
                     </div>
                     <div class="stat-row">
-                        <span>已抽出數量（含測試）</span>
-                        <strong id="drawn-crystal">0 份</strong>
+                        <span>全場已抽出數量</span>
+                        <strong id="drawn-crystal">-- 份</strong>
                     </div>
                     <div class="stat-row">
                         <span>服務台已核銷兌換</span>
-                        <strong id="verified-crystal">0 份</strong>
+                        <strong id="verified-crystal">-- 份</strong>
                     </div>
                     <div class="prob-bar-bg">
                         <div class="prob-bar-fill" id="prob-bar-crystal" style="width: 50%;"></div>
                     </div>
                     <div class="prob-label">
                         <span>下一抽中機率</span>
-                        <span id="prob-text-crystal">50.0%</span>
+                        <span id="prob-text-crystal">--%</span>
                     </div>
                 </div>
 
-                <!-- 星際光板 -->
                 <div class="prize-box lightboard">
                     <div class="prize-header">
                         <span class="prize-name">✨ 星際光板</span>
-                        <span class="status-pill status-active" id="status-lightboard">可抽取</span>
+                        <span class="status-pill status-active" id="status-lightboard">讀取中</span>
                     </div>
                     <div class="stat-row">
                         <span>目前剩餘數量</span>
-                        <strong id="rem-lightboard">100 份</strong>
+                        <strong id="rem-lightboard">-- 份</strong>
                     </div>
                     <div class="stat-row">
-                        <span>已抽出數量（含測試）</span>
-                        <strong id="drawn-lightboard">0 份</strong>
+                        <span>全場已抽出數量</span>
+                        <strong id="drawn-lightboard">-- 份</strong>
                     </div>
                     <div class="stat-row">
                         <span>服務台已核銷兌換</span>
-                        <strong id="verified-lightboard">0 份</strong>
+                        <strong id="verified-lightboard">-- 份</strong>
                     </div>
                     <div class="prob-bar-bg">
                         <div class="prob-bar-fill" id="prob-bar-lightboard" style="width: 50%;"></div>
                     </div>
                     <div class="prob-label">
                         <span>下一抽中機率</span>
-                        <span id="prob-text-lightboard">50.0%</span>
+                        <span id="prob-text-lightboard">--%</span>
                     </div>
                 </div>
             </div>
 
             <div class="rule-note">
                 <strong>系統平衡與保留規則說明：</strong><br>
-                1. 系統依據兩項贈品的「可抽取數量（剩餘量 - 1）」自動動態加權，剩餘越多者抽中機率越高，使兩者庫存逐步保持平衡。<br>
+                1. 本頁每 <strong>4 秒</strong>自動向 Google 試算表同步一次最新數據，多支手機同時抽獎皆會即時反映於上方統計。<br>
                 2. 當任一贈品僅剩最後 <strong>1 份</strong> 時，系統會自動將其鎖定保留（機率降為 0%），直到另一項贈品也剩最後 1 份為止。
             </div>
         </div>
 
-        <!-- 數量編輯與機率重置面板 -->
         <div class="panel">
             <div class="panel-title">
                 <span>⚙️ 編輯獎品數量與重置設定</span>
@@ -400,53 +406,87 @@
             </div>
 
             <div class="btn-row">
-                <button class="btn btn-primary" onclick="saveEditedQuantities()">💾 儲存數量設定</button>
-                <button class="btn btn-warning" onclick="resetProbabilitiesOnly()">⚖️ 平衡重置機率（恢復各 100 份）</button>
-                <button class="btn btn-danger" onclick="resetAllRecords()">🧹 全部重置（庫存 100 + 歸零兌換紀錄）</button>
+                <button class="btn btn-primary" id="btn-save" onclick="saveEditedQuantities()">💾 儲存數量設定</button>
+                <button class="btn btn-warning" id="btn-reset-prob" onclick="resetProbabilitiesOnly()">⚖️ 平衡重置機率（恢復各 100 份）</button>
+                <button class="btn btn-danger" id="btn-reset-all" onclick="resetAllRecords()">🧹 全部重置（庫存 100 + 歸零統計）</button>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast">✅ 設定已更新！</div>
+    <div class="toast" id="toast">✅ 設定已同步至 Google 試算表！</div>
 
     <script>
-        const INVENTORY_STORAGE_KEY = 'hessverse_prize_inventory_v1';
+        // ▼▼▼ 請將下方網址替換成與 index.html 相同的 Google Apps Script 網頁應用程式網址 (/exec) ▼▼▼
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwlBIhxe5Te4eXdbXP3_kZPBsUPhAtp3LW9WIgeiekxf1d6lILFWGRFelGjtljVNdy_/exec";
 
-        function getInventoryState() {
-            const defaultState = {
-                crystal: 100,
-                lightboard: 100,
-                drawnCrystal: 0,
-                drawnLightboard: 0,
-                verifiedCrystal: 0,
-                verifiedLightboard: 0
-            };
-            try {
-                const saved = JSON.parse(localStorage.getItem(INVENTORY_STORAGE_KEY));
-                if (saved && typeof saved.crystal === 'number' && typeof saved.lightboard === 'number') {
-                    return { ...defaultState, ...saved };
-                }
-            } catch (e) {}
-            localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(defaultState));
-            return defaultState;
-        }
+        let isFirstLoad = true;
+        let isBusy = false;
 
-        function saveInventoryState(state) {
-            localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(state));
-            renderDashboard(true);
-        }
-
-        function showToast(msg) {
+        function showToast(msg, isError = false) {
             const toast = document.getElementById('toast');
+            toast.style.background = isError ? '#FF5277' : '#2E7D32';
             toast.innerText = msg;
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2500);
+            setTimeout(() => toast.classList.remove('show'), 2600);
         }
 
-        // 計算並更新畫面數據
-        function renderDashboard(syncInputs = false) {
-            const state = getInventoryState();
+        function setButtonsDisabled(disabled) {
+            isBusy = disabled;
+            document.getElementById('btn-save').disabled = disabled;
+            document.getElementById('btn-reset-prob').disabled = disabled;
+            document.getElementById('btn-reset-all').disabled = disabled;
+        }
 
+        async function fetchCloudState() {
+            if (isBusy) return;
+            const badge = document.getElementById('sync-badge');
+            try {
+                const res = await fetch(`${GAS_WEB_APP_URL}?t=${Date.now()}`);
+                const json = await res.json();
+                if (json && json.status === 'ok' && json.data) {
+                    renderDashboard(json.data, isFirstLoad);
+                    isFirstLoad = false;
+                    const now = new Date();
+                    const timeStr = now.toTimeString().slice(0, 8);
+                    badge.className = 'badge-live';
+                    badge.innerText = `● 已同步 (${timeStr})`;
+                }
+            } catch (e) {
+                badge.className = 'badge-live syncing';
+                badge.innerText = '● 連線重試中...';
+            }
+        }
+
+        async function postCloudAction(payload) {
+            setButtonsDisabled(true);
+            const badge = document.getElementById('sync-badge');
+            badge.className = 'badge-live syncing';
+            badge.innerText = '● 寫入雲端中...';
+
+            try {
+                const res = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                if (json && json.status === 'ok' && json.data) {
+                    renderDashboard(json.data, true);
+                    badge.className = 'badge-live';
+                    badge.innerText = '● 已同步更新';
+                    return true;
+                } else {
+                    throw new Error(json.message || '寫入失敗');
+                }
+            } catch (err) {
+                showToast('❌ 雲端更新失敗，請檢查網路或網址設定！', true);
+                return false;
+            } finally {
+                setButtonsDisabled(false);
+            }
+        }
+
+        function renderDashboard(state, syncInputs = false) {
             document.getElementById('rem-crystal').innerText = `${state.crystal} 份`;
             document.getElementById('rem-lightboard').innerText = `${state.lightboard} 份`;
 
@@ -456,12 +496,12 @@
             document.getElementById('verified-crystal').innerText = `${state.verifiedCrystal} 份`;
             document.getElementById('verified-lightboard').innerText = `${state.verifiedLightboard} 份`;
 
+            // 只有在首次載入或手動按儲存/重置時才覆寫輸入框，避免干擾工作人員正在打字
             if (syncInputs) {
                 document.getElementById('input-crystal').value = state.crystal;
                 document.getElementById('input-lightboard').value = state.lightboard;
             }
 
-            // 計算當前動態機率與保留狀態
             const availCrystal = state.crystal > 1 ? (state.crystal - 1) : 0;
             const availLightboard = state.lightboard > 1 ? (state.lightboard - 1) : 0;
             const totalAvail = availCrystal + availLightboard;
@@ -473,7 +513,6 @@
                 probCrystal = (availCrystal / totalAvail) * 100;
                 probLightboard = (availLightboard / totalAvail) * 100;
             } else {
-                // 兩項都進入保留狀態
                 probCrystal = state.crystal >= state.lightboard ? 50 : 0;
                 probLightboard = state.lightboard >= state.crystal ? 50 : 0;
             }
@@ -484,7 +523,6 @@
             document.getElementById('prob-bar-lightboard').style.width = `${probLightboard.toFixed(1)}%`;
             document.getElementById('prob-text-lightboard').innerText = `${probLightboard.toFixed(1)}%`;
 
-            // 更新狀態標籤（是否進入最後 1 份保留）
             const statusCrystal = document.getElementById('status-crystal');
             if (state.crystal <= 1) {
                 statusCrystal.className = 'status-pill status-locked';
@@ -504,8 +542,7 @@
             }
         }
 
-        // 儲存手動編輯的獎品數量
-        function saveEditedQuantities() {
+        async function saveEditedQuantities() {
             const cVal = parseInt(document.getElementById('input-crystal').value, 10);
             const lVal = parseInt(document.getElementById('input-lightboard').value, 10);
 
@@ -514,46 +551,32 @@
                 return;
             }
 
-            const state = getInventoryState();
-            state.crystal = cVal;
-            state.lightboard = lVal;
-            saveInventoryState(state);
-            showToast('✅ 已更新獎品數量並重新計算平衡機率！');
+            const ok = await postCloudAction({
+                action: 'update',
+                crystal: cVal,
+                lightboard: lVal
+            });
+            if (ok) showToast('✅ 已更新獎品數量並同步至雲端！');
         }
 
-        // 重置所有機率（恢復為各 100 份，使機率回到 50% : 50%）
-        function resetProbabilitiesOnly() {
-            const state = getInventoryState();
-            state.crystal = 100;
-            state.lightboard = 100;
-            saveInventoryState(state);
-            showToast('⚖️ 已重置為各 100 份（機率恢復 50% / 50%）！');
-        }
-
-        // 全部重置（包含已抽出與核銷統計歸零）
-        function resetAllRecords() {
-            if (!confirm('確定要將兩項獎品重置為各 100 份，並清空所有已抽出與核銷統計紀錄嗎？')) return;
-            const freshState = {
+        async function resetProbabilitiesOnly() {
+            const ok = await postCloudAction({
+                action: 'update',
                 crystal: 100,
-                lightboard: 100,
-                drawnCrystal: 0,
-                drawnLightboard: 0,
-                verifiedCrystal: 0,
-                verifiedLightboard: 0
-            };
-            saveInventoryState(freshState);
-            showToast('🧹 已完成全部重置！');
+                lightboard: 100
+            });
+            if (ok) showToast('⚖️ 已重置為各 100 份（機率恢復 50% / 50%）！');
         }
 
-        // 監聽其他分頁 (集點卡頁面) 的即時異動
-        window.addEventListener('storage', function(e) {
-            if (e.key === INVENTORY_STORAGE_KEY) {
-                renderDashboard(true);
-            }
-        });
+        async function resetAllRecords() {
+            if (!confirm('確定要將兩項獎品重置為各 100 份，並清空所有已抽出與核銷統計紀錄嗎？')) return;
+            const ok = await postCloudAction({ action: 'resetAll' });
+            if (ok) showToast('🧹 已完成雲端全部重置！');
+        }
 
-        // 初始載入
-        renderDashboard(true);
+        // 首次載入並啟動每 4 秒自動輪詢同步
+        fetchCloudState();
+        setInterval(fetchCloudState, 4000);
     </script>
 </body>
 </html>
