@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教材巡迴展 - 老師專屬闖關集點卡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+
+        :root {
+            --planet-yellow: #FFF3A7;
+            --planet-purple: #DCD6F7;
+            --planet-blue: #A6E3E9;
+            --primary-accent: #7B61FF;
+            --secondary-accent: #FF6B8B;
+            --gold-accent: #FFB800;
+            --bg-grad: linear-gradient(180deg, #E6F4FE 0%, #F5F0FF 50%, #FFF5FB 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-main: #344054;
+            --text-sub: #667085;
+            --border-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Zen Maru Gothic', 'Fredoka', -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-grad);
+            color: var(--text-main);
+            padding-bottom: 50px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .planet-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -46%);
+            width: 100%;
+            max-width: 680px;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 15px 30px rgba(123, 97, 255, 0.25));
+            animation: floatPlanet 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatPlanet {
+            0% { transform: translate(-50%, -46%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -48%) rotate(2.5deg) scale(1.03); }
+            100% { transform: translate(-50%, -44%) rotate(-2deg) scale(0.98); }
+        }
+
+        .bg-decor {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50px;
+            filter: blur(1px);
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        .cloud-1 { width: 140px; height: 45px; top: 40px; left: -20px; }
+        .cloud-2 { width: 180px; height: 55px; top: 120px; right: -30px; animation-delay: -3s; }
+        .cloud-3 { width: 120px; height: 40px; top: 350px; left: -10px; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            100% { transform: translateY(12px) translateX(10px); }
+        }
+
+        header {
+            background: linear-gradient(135deg, #8A7CFB 0%, #A294FF 40%, #E29BF7 100%);
+            color: white;
+            padding: 30px 20px 48px;
+            text-align: center;
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+            box-shadow: 0 10px 25px rgba(138, 124, 251, 0.25);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-title-container {
+            display: inline-block;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(90, 60, 160, 0.3);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            background: rgba(255, 255, 255, 0.25);
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-card {
+            background: var(--card-bg);
+            margin-top: -30px;
+            border-radius: var(--border-radius);
+            padding: 18px 22px;
+            box-shadow: 0 12px 30px rgba(123, 97, 255, 0.12);
+            border: 3px solid #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-info {
+            flex-grow: 1;
+            margin-right: 16px;
+        }
+
+        .progress-title-wrap {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: #4A3E7D;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-bg {
+            background: #EFE8FF;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+            padding: 2px;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #70E2D2, #7B61FF, #FF6B8B);
+            height: 100%;
+            width: 0%;
+            border-radius: 8px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .redeem-btn {
+            background: #E0E0E0;
+            color: #999;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 900;
+            font-size: 0.88rem;
+            cursor: not-allowed;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 0px #CCCCCC;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .redeem-btn.active {
+            background: linear-gradient(135deg, #FFB800 0%, #FF8A00 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 0px #D67300, 0 8px 15px rgba(255, 138, 0, 0.4);
+            animation: bounce 1.2s infinite alternate;
+        }
+
+        .redeem-btn.redeemed {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 0px #1B5E20;
+            animation: none;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            margin: 24px 0 14px;
+            font-weight: 900;
+            color: #3E3068;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '🪐';
+            font-size: 1.2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: 0 8px 20px rgba(140, 130, 200, 0.08);
+            border: 2px solid #FFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(123, 97, 255, 0.15);
+        }
+
+        .card:active {
+            transform: scale(0.96);
+        }
+
+        .card-tag-title {
+            font-size: 0.88rem;
+            padding: 5px 12px;
+            border-radius: 14px;
+            width: fit-content;
+            margin-bottom: 8px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .zone-color-1 { background: #FFD4E2; color: #9E1F47; }
+        .zone-color-2 { background: #D0F4DE; color: #1E6B43; }
+        .zone-color-3 { background: #EBD9FF; color: #622CA7; }
+        .zone-color-4 { background: #CBEFEE; color: #0C6967; }
+        .zone-color-5 { background: #FFE8A3; color: #8A5B00; }
+        .zone-color-6 { background: #FFD2C8; color: #A6301A; }
+        .zone-color-7 { background: #D2E0FB; color: #2A4880; }
+        .zone-color-8 { background: #F7D060; color: #734F00; }
+        .zone-color-9 { background: #F3CCFF; color: #7B1FA2; }
+
+        .card p {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            line-height: 1.35;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .stamp-box {
+            height: 70px;
+            border: 2.5px dashed #D3C9F0;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(248, 245, 255, 0.6);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .stamp-box.stamped {
+            border-style: solid;
+            border-color: #7B61FF;
+            background: linear-gradient(135deg, rgba(255, 235, 240, 0.6) 0%, rgba(230, 225, 255, 0.6) 100%);
+        }
+
+        .stamp-mark {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-12deg) scale(0);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.4);
+            opacity: 0;
+            user-select: none;
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.25);
+            background: #FFF;
+            border: 3px double #FF5277;
+            color: #FF5277;
+        }
+
+        .stamp-mark svg {
+            width: 24px;
+            height: 24px;
+            fill: #FF5277;
+        }
+
+        .stamp-mark span {
+            font-size: 0.65rem;
+            font-weight: 900;
+            margin-top: 1px;
+        }
+
+        .stamp-box.stamped .stamp-mark {
+            transform: rotate(-12deg) scale(1);
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(45, 35, 80, 0.62);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(45, 35, 80, 0.25);
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 4px solid #F0EBFF;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        /* 中央探測器互動視窗 */
+        .detector-modal {
+            max-width: 400px;
+            background: linear-gradient(180deg, #F6F2FF 0%, #FFF7FC 100%);
+            border: 4px solid #DCD6F7;
+            padding: 24px 20px;
+        }
+
+        .detector-heading {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #3E3068;
+            margin-bottom: 4px;
+        }
+
+        .detector-sub {
+            font-size: 0.82rem;
+            color: var(--text-sub);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .detector-arena {
+            position: relative;
+            width: 316px;
+            height: 296px;
+            margin: 0 auto 10px;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .beam-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .beam-base {
+            fill: none;
+            stroke: #DFD6FA;
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 7 7;
+        }
+
+        .beam-flow {
+            fill: none;
+            stroke: url(#energyBeamGrad);
+            stroke-width: 7;
+            stroke-linecap: round;
+            opacity: 0.25;
+            transition: opacity 0.25s ease;
+        }
+
+        .detector-arena.charging .beam-flow {
+            opacity: 1;
+            stroke-dasharray: 18 10;
+            animation: beamDash 0.45s linear infinite;
+            filter: drop-shadow(0 0 6px rgba(123, 97, 255, 0.65));
+        }
+
+        @keyframes beamDash {
+            0% { stroke-dashoffset: 28; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .energy-orb {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .detector-arena.charging .energy-orb {
+            opacity: 1;
+        }
+
+        /* 三座星球節點 */
+        .planet-node {
+            position: absolute;
+            width: 92px;
+            height: 92px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            pointer-events: none;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .detector-arena.charging .planet-node {
+            transform: scale(1.08);
+            filter: drop-shadow(0 6px 14px rgba(255, 184, 0, 0.5));
+        }
+
+        .planet-node-img {
+            width: 92px;
+            height: 92px;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: multiply;
+            pointer-events: none;
+            display: block;
+        }
+
+        .planet-top {
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .detector-arena.charging .planet-top {
+            transform: translateX(-50%) scale(1.08);
+        }
+
+        .planet-left {
+            bottom: 8px;
+            left: 4px;
+        }
+
+        .planet-right {
+            bottom: 8px;
+            right: 4px;
+        }
+
+        /* 中央探測器長按按鈕 */
+        .core-detector-btn {
+            position: absolute;
+            top: 152px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 122px;
+            height: 122px;
+            border-radius: 50%;
+            border: 4px solid #FFFFFF;
+            background: radial-gradient(circle at 35% 28%, #A694FF 0%, #6D4FF6 58%, #4729C2 100%);
+            color: #FFFFFF;
+            box-shadow: 0 12px 26px rgba(85, 55, 210, 0.45), inset 0 3px 12px rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .core-detector-btn:hover {
+            transform: translate(-50%, -50%) scale(1.04);
+        }
+
+        .core-detector-btn.pressing {
+            transform: translate(-50%, -50%) scale(0.95);
+            box-shadow: 0 0 30px rgba(255, 184, 0, 0.9), 0 6px 18px rgba(123, 97, 255, 0.6);
+        }
+
+        .core-probe-svg {
+            width: 50px;
+            height: 44px;
+            display: block;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
+        }
+
+        .core-label {
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .core-percent {
+            font-size: 0.86rem;
+            font-weight: 900;
+            color: #FFF3A7;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            line-height: 1.15;
+        }
+
+        .energy-meter-bg {
+            width: 85%;
+            height: 12px;
+            background: #EAE3FF;
+            border-radius: 10px;
+            margin: 6px auto 14px;
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .energy-meter-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #70E2D2 0%, #FFB800 55%, #FF6B8B 100%);
+            transition: width 0.06s linear;
+        }
+
+        .modal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .modal h2 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #332463;
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            margin-bottom: 18px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .mission-success-text {
+            font-size: 0.98rem;
+            color: #3E3068;
+            font-weight: 800;
+            line-height: 1.65;
+            background: #F8F5FF;
+            border: 2px solid #E5DCFF;
+            border-radius: 18px;
+            padding: 16px 14px;
+            margin-bottom: 14px;
+        }
+
+        /* 贈品繪本插畫風圖示展示區 */
+        .prize-artwork-box {
+            width: 148px;
+            height: 148px;
+            margin: 10px auto 6px;
+            border-radius: 22px;
+            background: linear-gradient(160deg, #F3EEFF 0%, #FFF3FA 55%, #EAF9FF 100%);
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 8px 20px rgba(123, 97, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: prizeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes prizeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .prize-artwork-svg {
+            width: 132px;
+            height: 132px;
+            display: block;
+            filter: drop-shadow(0 6px 10px rgba(107, 78, 224, 0.2));
+        }
+
+        .prize-highlight {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #FFF0C2 0%, #FFD6E5 100%);
+            color: #6B21A8;
+            font-size: 1.18rem;
+            font-weight: 900;
+            box-shadow: 0 3px 8px rgba(123, 97, 255, 0.15);
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 6px;
+            border: 2.5px solid #D8CEF6;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            outline: none;
+            background: #FAF8FF;
+            color: #7B61FF;
+            transition: border-color 0.2s;
+        }
+
+        .password-input:focus {
+            border-color: #7B61FF;
+            background: #FFF;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 18px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8A7CFB 0%, #7B61FF 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(123, 97, 255, 0.35);
+        }
+
+        .btn-secondary {
+            background: #F0EDF9;
+            color: #615293;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #FF6B8B 0%, #FF5277 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 82, 119, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.35);
+        }
+
+        .redeemed-stamp-box {
+            display: none;
+            margin: 0 auto 14px;
+            padding: 8px 16px;
+            border: 3px double #2E7D32;
+            color: #2E7D32;
+            background: #E8F5E9;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            width: fit-content;
+        }
+
+        .redeemed-stamp-box.is-redeemed {
+            display: block;
+        }
+
+        .reset-link {
+            display: block;
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #9C8EB9;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #FF5277;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 900;
+            box-shadow: 0 8px 20px rgba(255, 82, 119, 0.35);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.3);
+            z-index: 200;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="planet-bg" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="planetBodyGrad" cx="42%" cy="38%" r="58%">
+                <stop offset="0%" stop-color="#FFF9C4"/>
+                <stop offset="35%" stop-color="#F5B4F8"/>
+                <stop offset="70%" stop-color="#9A75FA"/>
+                <stop offset="100%" stop-color="#5B45C6"/>
+            </radialGradient>
+            <linearGradient id="ringGradFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE57F" stop-opacity="0.95"/>
+                <stop offset="50%" stop-color="#FF80AB" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#B388FF" stop-opacity="0.95"/>
+            </linearGradient>
+            <linearGradient id="ringGradBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE57F" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#7C4DFF" stop-opacity="0.4"/>
+            </linearGradient>
+            <filter id="softGlow">
+                <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+                <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+        <g fill="#FFF" opacity="0.6">
+            <circle cx="100" cy="180" r="4" />
+            <circle cx="600" cy="220" r="5" />
+            <circle cx="140" cy="520" r="6" />
+            <circle cx="580" cy="480" r="4" />
+        </g>
+        <g transform="rotate(-18 350 350)">
+            <ellipse cx="350" cy="350" rx="310" ry="75" fill="none" stroke="url(#ringGradBack)" stroke-width="22" opacity="0.5"/>
+            <ellipse cx="350" cy="350" rx="275" ry="60" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.4"/>
+        </g>
+        <circle cx="350" cy="350" r="215" fill="url(#planetBodyGrad)" filter="url(#softGlow)" />
+        <g opacity="0.28" fill="#5239A0">
+            <circle cx="270" cy="260" r="32" />
+            <circle cx="260" cy="252" r="26" fill="#FFF" opacity="0.15" />
+            <circle cx="380" cy="220" r="20" />
+            <circle cx="430" cy="390" r="45" />
+            <circle cx="418" cy="380" r="36" fill="#FFF" opacity="0.15" />
+            <circle cx="230" cy="420" r="25" />
+        </g>
+        <path d="M 200 210 A 200 200 0 0 1 450 180" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.4" />
+        <g transform="rotate(-18 350 350)">
+            <path d="M 40 350 A 310 75 0 0 0 660 350" fill="none" stroke="url(#ringGradFront)" stroke-width="22" stroke-linecap="round" />
+            <path d="M 75 350 A 275 60 0 0 0 625 350" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+        </g>
+        <g fill="#FFFFFF" opacity="0.9" transform="translate(110, 160)">
+            <path d="M 20 20 Q 35 0 55 10 Q 75 -5 95 15 Q 115 15 110 35 Q 115 55 90 55 Q 75 65 55 55 Q 35 60 20 45 Q 0 35 20 20 Z" />
+        </g>
+        <g fill="#FFFFFF" opacity="0.85" transform="translate(480, 430)">
+            <path d="M 15 15 Q 25 0 40 8 Q 55 -3 70 10 Q 85 10 80 25 Q 85 40 65 40 Q 55 48 40 40 Q 25 45 15 32 Q 0 25 15 15 Z" />
+        </g>
+        <path d="M 190 140 L 196 160 L 216 166 L 196 172 L 190 192 L 184 172 L 164 166 L 184 160 Z" fill="#FFE082" />
+        <path d="M 520 230 L 524 245 L 539 249 L 524 253 L 520 268 L 516 253 L 501 249 L 516 245 Z" fill="#FF80AB" />
+        <path d="M 210 490 L 214 502 L 226 506 L 214 510 L 210 522 L 206 510 L 194 506 L 206 502 Z" fill="#A7FFEB" />
+        <path d="M 480 160 L 483 170 L 493 173 L 483 176 L 480 186 L 477 176 L 467 173 L 477 170 Z" fill="#FFF" />
+    </svg>
+
+    <div class="bg-decor">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+
+    <header>
+        <div class="header-title-container">
+            <h1>2026 全新領域教材展示會</h1>
+            <p>探索創新星球資源 • 集滿 9 關領好禮</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="progress-card">
+            <div class="progress-info">
+                <div class="progress-title-wrap">
+                    <span>🚀 探索進度</span>
+                    <span id="progress-text">0 / 9</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <button class="redeem-btn" id="redeem-btn" onclick="handleRedeemClick()">
+                🎁 兌換好禮
+            </button>
+        </div>
+
+        <div class="section-title">星球體驗區</div>
+        <div class="grid" id="card-grid"></div>
+
+        <span class="reset-link" onclick="openResetModal()">⚙️ 重置集點紀錄（僅供測試）</span>
+    </div>
+
+    <!-- 密碼輸入彈窗 -->
+    <div class="modal-overlay" id="pw-modal">
+        <div class="modal">
+            <div class="modal-icon" id="pw-modal-icon">🗝️</div>
+            <h2 id="pw-modal-title">關卡驗證</h2>
+            <p id="pw-modal-desc">請由現場關主工作人員輸入密碼完成蓋章：</p>
+            <input type="password" id="pw-input" class="password-input" placeholder="***" autocomplete="off">
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="closePwModal()">取消</button>
+                <button class="btn btn-primary" onclick="verifyPassword()">確認蓋章</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 中央探測器長按能量注入互動視窗 -->
+    <div class="modal-overlay" id="detector-modal">
+        <div class="modal detector-modal">
+            <div class="detector-heading" id="detector-status-text">⚡ 長按中央探測器注入能量</div>
+            <div class="detector-sub" id="detector-hint-text">按住不放，匯聚三大星球能量至 100%</div>
+
+            <div class="detector-arena" id="detector-arena">
+                <svg class="beam-svg" viewBox="0 0 316 296" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="energyBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#70E2D2"/>
+                            <stop offset="50%" stop-color="#FFB800"/>
+                            <stop offset="100%" stop-color="#FF6B8B"/>
+                        </linearGradient>
+                    </defs>
+
+                    <line class="beam-base" x1="158" y1="84" x2="158" y2="152" />
+                    <line class="beam-base" x1="86" y1="226" x2="158" y2="152" />
+                    <line class="beam-base" x1="230" y1="226" x2="158" y2="152" />
+
+                    <line class="beam-flow" x1="158" y1="84" x2="158" y2="152" />
+                    <line class="beam-flow" x1="86" y1="226" x2="158" y2="152" />
+                    <line class="beam-flow" x1="230" y1="226" x2="158" y2="152" />
+
+                    <circle class="energy-orb" r="6" fill="#FFB800" stroke="#FFF" stroke-width="2">
+                        <animateMotion dur="0.7s" repeatCount="indefinite" path="M 158 84 L 158 152" />
+                    </circle>
+                    <circle class="energy-orb" r="6" fill="#70E2D2" stroke="#FFF" stroke-width="2">
+                        <animateMotion dur="0.7s" begin="0.2s" repeatCount="indefinite" path="M 86 226 L 158 152" />
+                    </circle>
+                    <circle class="energy-orb" r="6" fill="#FF6B8B" stroke="#FFF" stroke-width="2">
+                        <animateMotion dur="0.7s" begin="0.4s" repeatCount="indefinite" path="M 230 226 L 158 152" />
+                    </circle>
+                </svg>
+
+                <div class="planet-node planet-top">
+                    <img class="planet-node-img" src="大FW星球@4x.png" alt="FW星球">
+                </div>
+
+                <div class="planet-node planet-left">
+                    <img class="planet-node-img" src="大SF素養星球.png" alt="SF素養星球">
+                </div>
+
+                <div class="planet-node planet-right">
+                    <img class="planet-node-img" src="WS繪本星球.png" alt="WS繪本星球">
+                </div>
+
+                <button type="button" class="core-detector-btn" id="core-detector-btn" aria-label="長按啟動中央探測器">
+                    <svg class="core-probe-svg" viewBox="0 0 80 72" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="40" y1="18" x2="40" y2="6" stroke="#FFE082" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="40" cy="5" r="4" fill="#FFB800" stroke="#FFF" stroke-width="1.5"/>
+                        <path d="M 31 11 A 12 12 0 0 1 49 11" fill="none" stroke="#70E2D2" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="4" y="25" width="20" height="13" rx="3" fill="#70E2D2" stroke="#FFFFFF" stroke-width="2.2"/>
+                        <line x1="11" y1="25" x2="11" y2="38" stroke="#2A6F68" stroke-width="1.5"/>
+                        <line x1="17" y1="25" x2="17" y2="38" stroke="#2A6F68" stroke-width="1.5"/>
+                        <rect x="56" y="25" width="20" height="13" rx="3" fill="#70E2D2" stroke="#FFFFFF" stroke-width="2.2"/>
+                        <line x1="63" y1="25" x2="63" y2="38" stroke="#2A6F68" stroke-width="1.5"/>
+                        <line x1="69" y1="25" x2="69" y2="38" stroke="#2A6F68" stroke-width="1.5"/>
+                        <circle cx="40" cy="32" r="14" fill="#FFFFFF" stroke="#4729C2" stroke-width="3"/>
+                        <circle cx="40" cy="32" r="8" fill="#FF6B8B"/>
+                        <circle cx="37.5" cy="29.5" r="2.8" fill="#FFF9C4"/>
+                        <path d="M 32 48 L 40 64 L 48 48 Z" fill="#FFE082" opacity="0.95"/>
+                    </svg>
+                    <span class="core-label">長按探測器</span>
+                    <span class="core-percent" id="core-percent">0%</span>
+                </button>
+            </div>
+
+            <div class="energy-meter-bg">
+                <div class="energy-meter-fill" id="energy-meter-fill"></div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="closeDetectorModal()">取消</button>
+        </div>
+    </div>
+
+    <!-- 贈品視窗 -->
+    <div class="modal-overlay" id="redeem-modal">
+        <div class="modal">
+            <div class="modal-icon" id="redeem-modal-icon">🎉</div>
+            <h2 id="redeem-modal-title">探索任務完成</h2>
+            <div class="mission-success-text" id="mission-result-box">
+                恭喜探員完成本次 HESSVerse 探索任務 可獲得<br>
+                <div class="prize-artwork-box" id="prize-artwork-box"></div>
+                <span class="prize-highlight" id="won-prize-name">星際晶核</span>
+            </div>
+            <div class="redeemed-stamp-box" id="redeemed-stamp-box">✓ 已完成兌換</div>
+            <p id="redeem-modal-desc" style="margin-bottom: 14px;">請向服務台出示此畫面領取對應好禮！</p>
+            <div class="btn-group" style="flex-direction: column; gap: 8px;">
+                <button class="btn btn-success" id="staff-redeem-btn" onclick="openStaffRedeemAuth()">🎁 工作人員核銷兌換</button>
+                <button class="btn btn-secondary" style="width: 100%;" onclick="closeRedeemModal()">關閉視窗</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 重置確認彈窗 -->
+    <div class="modal-overlay" id="reset-modal">
+        <div class="modal">
+            <div class="modal-icon">🧹</div>
+            <h2>確定要重置進度嗎？</h2>
+            <p>重置後將清空目前這支手機的所有星球章與兌換紀錄。</p>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="closeResetModal()">取消</button>
+                <button class="btn btn-danger" onclick="confirmResetStamps()">確定重置</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast-msg">❌ 密碼錯誤，請重新詢問現場工作人員！</div>
+
+    <script>
+        // ▼▼▼ 請將下方網址替換成你部署完成的 Google Apps Script 網頁應用程式網址 (/exec) ▼▼▼
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/請替換成你的部署ID/exec";
+        const INVENTORY_STORAGE_KEY = 'hessverse_prize_inventory_v1';
+        const PENDING_SYNC_QUEUE_KEY = 'hessverse_pending_gas_queue_v1';
+
+        const zones = [
+            { title: "數位研究室", colorClass: "zone-color-1", desc: "數位新品、AI工具分享", pw: "101", icon: "star" },
+            { title: "教學補給站", colorClass: "zone-color-2", desc: "教具展示", pw: "102", icon: "book" },
+            { title: "繪本星球", colorClass: "zone-color-3", desc: "Wow Story與Wow Story Phonics", pw: "201", icon: "sparkle" },
+            { title: "素養星球", colorClass: "zone-color-4", desc: "Super Fun", pw: "202", icon: "crown" },
+            { title: "生活星球", colorClass: "zone-color-5", desc: "Fun World", pw: "301", icon: "clover" },
+            { title: "節慶小屋", colorClass: "zone-color-6", desc: "實體Padlet+主題骰子", pw: "302", icon: "heart" },
+            { title: "星際摩天輪", colorClass: "zone-color-7", desc: "實體&數位字母轉盤", pw: "401", icon: "gift" },
+            { title: "太空小幫手", colorClass: "zone-color-8", desc: "學力檢測+Padlet Arcade", pw: "402", icon: "sun" },
+            { title: "Hess小舖", colorClass: "zone-color-9", desc: "點心兌換", pw: "501", icon: "gift" }
+        ];
+
+        const stampIcons = {
+            star: `<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
+            book: `<svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>`,
+            sparkle: `<svg viewBox="0 0 24 24"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>`,
+            crown: `<svg viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`,
+            clover: `<svg viewBox="0 0 24 24"><path d="M12 10a3 3 0 0 0-3-3 3 3 0 0 0 3 3h3v-3zm0 0a3 3 0 0 0 3-3 3 3 0 0 0 3 3 3 3 0 0 0-3 3h-3v-3zm0 0a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 3-3v-3zm0 0a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3v3z"/></svg>`,
+            heart: `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+            gift: `<svg viewBox="0 0 24 24"><path d="M20 6h-3.17c.42-.62.67-1.37.67-2.2C17.5 2.1 16.1 1 14.5 1c-1.3 0-2.4.84-2.82 2h-.36C10.9 1.84 9.8 1 8.5 1 6.9 1 5.5 2.1 5.5 3.8c0 .83.25 1.58.67 2.2H3c-1.1 0-2 .9-2 2v3c0 .55.45 1 1 1h1v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-8h1c.55 0 1-.45 1-1V8c0-1.1-.9-2-2-2z"/></svg>`,
+            sun: `<svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/></svg>`
+        };
+
+        // 繪本星球插畫風格的「星際晶核」與「星際光板」向量圖案
+        const prizeArtworks = {
+            '星際晶核': `
+                <svg class="prize-artwork-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="coreGlowGrad" cx="45%" cy="40%" r="55%">
+                            <stop offset="0%" stop-color="#FFF9C4"/>
+                            <stop offset="45%" stop-color="#FF80AB"/>
+                            <stop offset="85%" stop-color="#8A7CFB"/>
+                            <stop offset="100%" stop-color="#5B45C6"/>
+                        </radialGradient>
+                        <linearGradient id="cageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="55%" stop-color="#DCD6F7"/>
+                            <stop offset="100%" stop-color="#A6E3E9"/>
+                        </linearGradient>
+                        <linearGradient id="pedestalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#A6E3E9"/>
+                            <stop offset="50%" stop-color="#DCD6F7"/>
+                            <stop offset="100%" stop-color="#FF80AB"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 底部能量光座 -->
+                    <ellipse cx="70" cy="122" rx="44" ry="11" fill="url(#pedestalGrad)" opacity="0.85"/>
+                    <ellipse cx="70" cy="121" rx="30" ry="6" fill="#FFFFFF" opacity="0.75"/>
+                    <!-- 內部能量晶核球體 -->
+                    <circle cx="70" cy="64" r="27" fill="url(#coreGlowGrad)"/>
+                    <ellipse cx="70" cy="64" rx="22" ry="9" fill="none" stroke="#FFF9C4" stroke-width="2" opacity="0.8"/>
+                    <ellipse cx="70" cy="64" rx="9" ry="22" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+                    <circle cx="62" cy="56" r="5.5" fill="#FFFFFF" opacity="0.65"/>
+                    <!-- 立體星際框架 (圓潤繪本風) -->
+                    <polygon points="70,22 104,42 104,86 70,106 36,86 36,42" fill="none" stroke="url(#cageGrad)" stroke-width="6.5" stroke-linejoin="round"/>
+                    <polyline points="36,42 70,62 104,42" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                    <line x1="70" y1="62" x2="70" y2="106" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+                    <!-- 角點圓鈕 -->
+                    <circle cx="70" cy="22" r="5.5" fill="#FFE082" stroke="#7B61FF" stroke-width="2"/>
+                    <circle cx="104" cy="42" r="5" fill="#FF80AB" stroke="#7B61FF" stroke-width="2"/>
+                    <circle cx="36" cy="42" r="5" fill="#70E2D2" stroke="#7B61FF" stroke-width="2"/>
+                    <circle cx="70" cy="106" r="5.5" fill="#FFE082" stroke="#7B61FF" stroke-width="2"/>
+                    <!-- 小星星點綴 -->
+                    <path d="M 22 28 L 25 35 L 32 38 L 25 41 L 22 48 L 19 41 L 12 38 L 19 35 Z" fill="#FFB800"/>
+                    <path d="M 116 24 L 118.5 30 L 124.5 32.5 L 118.5 35 L 116 41 L 113.5 35 L 107.5 32.5 L 113.5 30 Z" fill="#FF6B8B"/>
+                </svg>
+            `,
+            '星際光板': `
+                <svg class="prize-artwork-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="boardBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#A294FF"/>
+                            <stop offset="55%" stop-color="#7B61FF"/>
+                            <stop offset="100%" stop-color="#FF80AB"/>
+                        </linearGradient>
+                        <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF9C4"/>
+                            <stop offset="50%" stop-color="#70E2D2"/>
+                            <stop offset="100%" stop-color="#A6E3E9"/>
+                        </linearGradient>
+                        <linearGradient id="lightPadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#A6E3E9"/>
+                            <stop offset="50%" stop-color="#FFE8A3"/>
+                            <stop offset="100%" stop-color="#DCD6F7"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 底部發光感應座 -->
+                    <ellipse cx="70" cy="122" rx="44" ry="11" fill="url(#lightPadGrad)" opacity="0.88"/>
+                    <ellipse cx="70" cy="121" rx="28" ry="5.5" fill="#FFFFFF" opacity="0.8"/>
+                    <!-- 懸浮星際光板 -->
+                    <g transform="rotate(-10 70 64)">
+                        <rect x="38" y="22" width="64" height="84" rx="14" fill="#FFFFFF" stroke="#7B61FF" stroke-width="4.5"/>
+                        <rect x="45" y="29" width="50" height="70" rx="10" fill="url(#boardBodyGrad)"/>
+                        <!-- 光板內側裝飾光紋 -->
+                        <path d="M 52 84 L 70 68 L 88 84" fill="none" stroke="#FFF9C4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+                        <!-- 中央星光晶鑽 -->
+                        <polygon points="70,38 86,52 70,66 54,52" fill="url(#gemGrad)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                    </g>
+                    <!-- 周圍星光 -->
+                    <path d="M 24 34 L 26.5 40 L 32.5 42.5 L 26.5 45 L 24 51 L 21.5 45 L 15.5 42.5 L 21.5 40 Z" fill="#FFB800"/>
+                    <path d="M 115 44 L 117.5 50 L 123.5 52.5 L 117.5 55 L 115 61 L 112.5 55 L 106.5 52.5 L 112.5 50 Z" fill="#70E2D2"/>
+                </svg>
+            `
+        };
+
+        function getLocalInventory() {
+            const fallback = { crystal: 100, lightboard: 100 };
+            try {
+                const saved = JSON.parse(localStorage.getItem(INVENTORY_STORAGE_KEY));
+                if (saved && typeof saved.crystal === 'number' && typeof saved.lightboard === 'number') {
+                    return saved;
+                }
+            } catch (e) {}
+            return fallback;
+        }
+
+        function setLocalInventory(inv) {
+            localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify({
+                crystal: Math.max(0, Number(inv.crystal) || 0),
+                lightboard: Math.max(0, Number(inv.lightboard) || 0)
+            }));
+        }
+
+        function drawPrizeLocally() {
+            const inv = getLocalInventory();
+            const availCrystal = inv.crystal > 1 ? (inv.crystal - 1) : 0;
+            const availLightboard = inv.lightboard > 1 ? (inv.lightboard - 1) : 0;
+            const totalAvail = availCrystal + availLightboard;
+
+            let chosen = 'crystal';
+            if (totalAvail > 0) {
+                chosen = Math.random() * totalAvail < availCrystal ? 'crystal' : 'lightboard';
+            } else if (inv.crystal > inv.lightboard) {
+                chosen = 'crystal';
+            } else if (inv.lightboard > inv.crystal) {
+                chosen = 'lightboard';
+            } else {
+                chosen = Math.random() < 0.5 ? 'crystal' : 'lightboard';
+            }
+
+            if (chosen === 'crystal') {
+                if (inv.crystal > 0) inv.crystal -= 1;
+                setLocalInventory(inv);
+                return '星際晶核';
+            } else {
+                if (inv.lightboard > 0) inv.lightboard -= 1;
+                setLocalInventory(inv);
+                return '星際光板';
+            }
+        }
+
+        function enqueueGasSync(payload) {
+            try {
+                const queue = JSON.parse(localStorage.getItem(PENDING_SYNC_QUEUE_KEY)) || [];
+                queue.push(payload);
+                localStorage.setItem(PENDING_SYNC_QUEUE_KEY, JSON.stringify(queue));
+            } catch (e) {}
+            flushGasSyncQueue();
+        }
+
+        async function flushGasSyncQueue() {
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請替換成你的部署ID")) return;
+            let queue = [];
+            try {
+                queue = JSON.parse(localStorage.getItem(PENDING_SYNC_QUEUE_KEY)) || [];
+            } catch (e) {}
+            if (queue.length === 0) return;
+
+            const remaining = [];
+            for (const item of queue) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 6000);
+                    const res = await fetch(GAS_WEB_APP_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(item),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    const json = await res.json();
+                    if (json && json.status === 'ok' && json.data) {
+                        setLocalInventory({
+                            crystal: json.data.crystal,
+                            lightboard: json.data.lightboard
+                        });
+                    } else {
+                        remaining.push(item);
+                    }
+                } catch (err) {
+                    remaining.push(item);
+                }
+            }
+            localStorage.setItem(PENDING_SYNC_QUEUE_KEY, JSON.stringify(remaining));
+        }
+
+        async function refreshLocalInventoryCache() {
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請替換成你的部署ID")) return;
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 5000);
+                const res = await fetch(`${GAS_WEB_APP_URL}?t=${Date.now()}`, { signal: controller.signal });
+                clearTimeout(timer);
+                const json = await res.json();
+                if (json && json.status === 'ok' && json.data) {
+                    setLocalInventory({
+                        crystal: json.data.crystal,
+                        lightboard: json.data.lightboard
+                    });
+                }
+            } catch (e) {}
+        }
+
+        let currentSelectIndex = null;
+        let isStaffRedeemMode = false;
+        let isLaunchingPrize = false;
+        let stampedState = JSON.parse(localStorage.getItem('teacher_stamp_state')) || new Array(zones.length).fill(false);
+        let isRedeemed = JSON.parse(localStorage.getItem('teacher_prize_redeemed')) || false;
+        let drawnPrizeName = localStorage.getItem('teacher_drawn_prize') || "";
+
+        const REDEEM_PASS = "PBD";
+
+        if (stampedState.length !== zones.length) {
+            stampedState = new Array(zones.length).fill(false);
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('card-grid');
+            grid.innerHTML = '';
+
+            zones.forEach((zone, i) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openPwModal(i);
+
+                const isStamped = stampedState[i];
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-tag-title ${zone.colorClass}">${zone.title}</div>
+                        <p>${zone.desc}</p>
+                    </div>
+                    <div class="stamp-box ${isStamped ? 'stamped' : ''}">
+                        <div class="stamp-mark">
+                            ${stampIcons[zone.icon] || stampIcons.star}
+                            <span>已解鎖</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            updateUI();
+        }
+
+        function openPwModal(index) {
+            if (stampedState[index]) return;
+            isStaffRedeemMode = false;
+            currentSelectIndex = index;
+            document.getElementById('pw-modal-icon').innerText = '🗝️';
+            document.getElementById('pw-modal-title').innerText = `${zones[index].title}`;
+            document.getElementById('pw-modal-desc').innerText = '請由現場關主工作人員輸入密碼完成蓋章：';
+            document.getElementById('pw-input').value = '';
+            document.getElementById('pw-modal').classList.add('active');
+            setTimeout(() => document.getElementById('pw-input').focus(), 100);
+        }
+
+        function openStaffRedeemAuth() {
+            if (isRedeemed) return;
+            closeRedeemModal();
+            isStaffRedeemMode = true;
+            document.getElementById('pw-modal-icon').innerText = '🎁';
+            document.getElementById('pw-modal-title').innerText = '工作人員核銷兌換';
+            document.getElementById('pw-modal-desc').innerText = '請由服務台工作人員輸入核銷密碼：';
+            document.getElementById('pw-input').value = '';
+            document.getElementById('pw-modal').classList.add('active');
+            setTimeout(() => document.getElementById('pw-input').focus(), 100);
+        }
+
+        function closePwModal() {
+            document.getElementById('pw-modal').classList.remove('active');
+            currentSelectIndex = null;
+            isStaffRedeemMode = false;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        function verifyPassword() {
+            const inputPw = document.getElementById('pw-input').value.trim();
+
+            if (isStaffRedeemMode) {
+                if (inputPw === REDEEM_PASS) {
+                    isRedeemed = true;
+                    localStorage.setItem('teacher_prize_redeemed', JSON.stringify(true));
+                    closePwModal();
+                    openRedeemModal();
+                    updateUI();
+
+                    enqueueGasSync({ action: 'verify', prize: drawnPrizeName });
+                } else {
+                    showToast("❌ 核銷密碼錯誤，請重新確認！");
+                    document.getElementById('pw-input').value = '';
+                }
+            } else {
+                const correctPw = zones[currentSelectIndex].pw;
+                if (inputPw === correctPw) {
+                    stampedState[currentSelectIndex] = true;
+                    localStorage.setItem('teacher_stamp_state', JSON.stringify(stampedState));
+                    closePwModal();
+                    renderCards();
+                } else {
+                    showToast("❌ 密碼錯誤，請重新詢問現場工作人員！");
+                    document.getElementById('pw-input').value = '';
+                }
+            }
+        }
+
+        function updateUI() {
+            const count = stampedState.filter(Boolean).length;
+            const total = zones.length;
+
+            const fill = document.getElementById('progress-fill');
+            const text = document.getElementById('progress-text');
+            const btn = document.getElementById('redeem-btn');
+
+            fill.style.width = `${(count / total) * 100}%`;
+            text.innerText = `${count} / ${total}`;
+
+            if (isRedeemed) {
+                btn.className = "redeem-btn redeemed";
+                btn.innerHTML = "✅ 已完成兌換";
+                btn.removeAttribute('disabled');
+            } else if (count === total) {
+                btn.className = "redeem-btn active";
+                btn.innerHTML = "🎁 兌換好禮";
+                btn.removeAttribute('disabled');
+            } else {
+                btn.className = "redeem-btn";
+                btn.innerHTML = "🎁 兌換好禮";
+                btn.setAttribute('disabled', 'true');
+            }
+        }
+
+        function handleRedeemClick() {
+            const btn = document.getElementById('redeem-btn');
+            if (!btn.classList.contains('active') && !btn.classList.contains('redeemed')) return;
+
+            if (!drawnPrizeName) {
+                openDetectorModal();
+            } else {
+                openRedeemModal();
+            }
+        }
+
+        let energyLevel = 0;
+        let isHoldingDetector = false;
+        let energyRafId = null;
+        let lastFrameTime = null;
+
+        function resetDetectorVisuals() {
+            energyLevel = 0;
+            isHoldingDetector = false;
+            isLaunchingPrize = false;
+            lastFrameTime = null;
+            if (energyRafId) {
+                cancelAnimationFrame(energyRafId);
+                energyRafId = null;
+            }
+            document.getElementById('detector-arena').classList.remove('charging');
+            document.getElementById('core-detector-btn').classList.remove('pressing');
+            document.getElementById('core-percent').innerText = '0%';
+            document.getElementById('energy-meter-fill').style.width = '0%';
+            document.getElementById('detector-status-text').innerText = '⚡ 長按中央探測器注入能量';
+            document.getElementById('detector-hint-text').innerText = '按住不放，匯聚三大星球能量至 100%';
+        }
+
+        function openDetectorModal() {
+            resetDetectorVisuals();
+            refreshLocalInventoryCache();
+            document.getElementById('detector-modal').classList.add('active');
+        }
+
+        function closeDetectorModal() {
+            if (isLaunchingPrize) return;
+            resetDetectorVisuals();
+            document.getElementById('detector-modal').classList.remove('active');
+        }
+
+        function updateEnergyUI() {
+            const rounded = Math.min(100, Math.floor(energyLevel));
+            document.getElementById('core-percent').innerText = `${rounded}%`;
+            document.getElementById('energy-meter-fill').style.width = `${rounded}%`;
+        }
+
+        function energyLoop(timestamp) {
+            if (!lastFrameTime) lastFrameTime = timestamp;
+            const dt = (timestamp - lastFrameTime) / 1000;
+            lastFrameTime = timestamp;
+
+            if (isHoldingDetector && !isLaunchingPrize) {
+                energyLevel = Math.min(100, energyLevel + dt * 56);
+                updateEnergyUI();
+
+                if (energyLevel >= 100) {
+                    triggerDetectorLaunch();
+                    return;
+                }
+            } else if (!isLaunchingPrize && energyLevel > 0) {
+                energyLevel = Math.max(0, energyLevel - dt * 45);
+                updateEnergyUI();
+            }
+
+            if (!isLaunchingPrize && (isHoldingDetector || energyLevel > 0)) {
+                energyRafId = requestAnimationFrame(energyLoop);
+            } else {
+                energyRafId = null;
+                lastFrameTime = null;
+            }
+        }
+
+        function startHoldingDetector(e) {
+            if (e) e.preventDefault();
+            if (isLaunchingPrize || drawnPrizeName) return;
+            isHoldingDetector = true;
+            lastFrameTime = null;
+            document.getElementById('detector-arena').classList.add('charging');
+            document.getElementById('core-detector-btn').classList.add('pressing');
+            document.getElementById('detector-status-text').innerText = '✨ 三大星球能量注入中...';
+            if (!energyRafId) {
+                energyRafId = requestAnimationFrame(energyLoop);
+            }
+        }
+
+        function stopHoldingDetector() {
+            if (isLaunchingPrize) return;
+            isHoldingDetector = false;
+            document.getElementById('detector-arena').classList.remove('charging');
+            document.getElementById('core-detector-btn').classList.remove('pressing');
+            if (energyLevel < 100) {
+                document.getElementById('detector-status-text').innerText = '⚡ 長按中央探測器注入能量';
+            }
+        }
+
+        function triggerDetectorLaunch() {
+            isLaunchingPrize = true;
+            isHoldingDetector = false;
+            energyLevel = 100;
+            updateEnergyUI();
+            document.getElementById('detector-status-text').innerText = '🚀 能量 100%！探測器已啟動';
+            document.getElementById('detector-hint-text').innerText = '正在開啟探索成果視窗...';
+
+            const prize = drawPrizeLocally();
+            drawnPrizeName = prize;
+            localStorage.setItem('teacher_drawn_prize', drawnPrizeName);
+
+            enqueueGasSync({ action: 'draw', prize: drawnPrizeName });
+
+            setTimeout(() => {
+                document.getElementById('detector-modal').classList.remove('active');
+                resetDetectorVisuals();
+                openRedeemModal();
+            }, 220);
+        }
+
+        const coreBtn = document.getElementById('core-detector-btn');
+        coreBtn.addEventListener('mousedown', startHoldingDetector);
+        coreBtn.addEventListener('touchstart', startHoldingDetector, { passive: false });
+        window.addEventListener('mouseup', stopHoldingDetector);
+        window.addEventListener('touchend', stopHoldingDetector);
+        window.addEventListener('touchcancel', stopHoldingDetector);
+
+        function openRedeemModal() {
+            const stampBox = document.getElementById('redeemed-stamp-box');
+            const staffBtn = document.getElementById('staff-redeem-btn');
+            const title = document.getElementById('redeem-modal-title');
+            const desc = document.getElementById('redeem-modal-desc');
+            const wonPrizeEl = document.getElementById('won-prize-name');
+            const artworkBox = document.getElementById('prize-artwork-box');
+
+            wonPrizeEl.innerText = drawnPrizeName;
+            artworkBox.innerHTML = prizeArtworks[drawnPrizeName] || prizeArtworks['星際晶核'];
+
+            if (isRedeemed) {
+                stampBox.classList.add('is-redeemed');
+                staffBtn.style.display = 'none';
+                title.innerText = "已完成獎品兌換";
+                desc.innerText = "感謝您的熱情參與，祝您教學愉快！";
+            } else {
+                stampBox.classList.remove('is-redeemed');
+                staffBtn.style.display = 'block';
+                title.innerText = "中央探測器已啟動";
+                desc.innerText = "請向服務台出示此畫面領取對應好禮！";
+            }
+
+            document.getElementById('redeem-modal').classList.add('active');
+        }
+
+        function closeRedeemModal() {
+            document.getElementById('redeem-modal').classList.remove('active');
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.add('active');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.remove('active');
+        }
+
+        function confirmResetStamps() {
+            localStorage.removeItem('teacher_stamp_state');
+            localStorage.removeItem('teacher_prize_redeemed');
+            localStorage.removeItem('teacher_drawn_prize');
+            stampedState = new Array(zones.length).fill(false);
+            isRedeemed = false;
+            drawnPrizeName = "";
+            closeResetModal();
+            renderCards();
+        }
+
+        document.getElementById('pw-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                verifyPassword();
+            }
+        });
+
+        refreshLocalInventoryCache();
+        flushGasSyncQueue();
+        renderCards();
+    </script>
+</body>
+</html>
